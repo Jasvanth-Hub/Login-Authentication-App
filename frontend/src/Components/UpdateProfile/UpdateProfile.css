@@ -1,81 +1,74 @@
 .updateProfile {
-    height: 89.5vh;
-    background-image: linear-gradient(to right, #fff5bc, #cec1ff);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 1vmax;
-    box-sizing: border-box;
-  }
-  
-  .updateProfileForm {
-    background-color: white;
-    width: 40%;
-    border-radius: 30px;
-    box-sizing: border-box;
-    padding: 1vmax;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .updateProfileInputs {
-    box-sizing: border-box;
-    padding: 1vmax 2vmax;
-    width: 80%;
-    border-radius: 40px;
-    border: 1px solid #ccc;
-    margin: 1vmax;
-    font: 100 1.2rem "Roboto", sans-serif;
-    outline: none;
-  }
-  
-  .updateProfileForm > input[type="file"] {
-    border-radius: 30px;
-    margin: 1vmax;
-  }
-  
-  .updateProfileForm > input[type="file"]::-webkit-file-upload-button {
-    background-color: rgb(38, 63, 173);
-    color: white;
-    width: 100%;
-    padding: 1vmax;
-    border-radius: 30px;
-    border: none;
-    font: 100 1.2rem "Roboto", sans-serif;
-    cursor: pointer;
-  }
+  flex: 1;
+  min-height: min-content;
+  width: 100%;
+  background-image: linear-gradient(to right, #fff5bc, #cec1ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(1rem, 2vmax, 2rem);
+  box-sizing: border-box;
+}
 
-  footer{
-    position: fixed;
-    bottom: 0;
-    background-color: cadetblue;
-    width: 99vw;
-    text-align: center;
-  }
+.updateProfileForm {
+  background-color: white;
+  width: min(100%, 36rem);
+  border-radius: 30px;
+  box-sizing: border-box;
+  padding: clamp(1rem, 2vmax, 2rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
 
-  .cancel{
-    text-align: start;
-    color: red;
-  }
-  
-  @media screen and (max-width: 600px) {
-    .updateProfileForm {
-      width: 100%;
-    }
-  
-    .updateProfileForm > input {
-      padding: 4vw 8vw;
-      margin: 2vmax;
-      font: 100 1.2rem "Roboto", sans-serif;
-      margin: 4vw;
-    }
-  
-    .updateProfileForm > input[type="file"] {
-      width: 100%;
-    }
-  
-    .updateProfileForm > input[type="file"]::-webkit-file-upload-button {
-      width: 70%;
-    }
-  }
+.updateProfileForm > .MuiAvatar-root {
+  width: clamp(4rem, 10vmax, 8rem);
+  height: clamp(4rem, 10vmax, 8rem);
+}
+
+.updateProfileInputs {
+  box-sizing: border-box;
+  padding: 1rem 1.5rem;
+  width: min(100%, 28rem);
+  border-radius: 40px;
+  border: 1px solid #ccc;
+  margin: 0.65rem 0;
+  font: 100 1.2rem "Roboto", sans-serif;
+  outline: none;
+}
+
+.updateProfileButtonRow {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: min(100%, 28rem);
+  margin-top: 1rem;
+}
+
+.updateProfileButtonRow > button {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 44px;
+}
+
+.updateProfileForm > input[type="file"] {
+  box-sizing: border-box;
+  width: min(100%, 28rem);
+  max-width: 100%;
+  padding: 0.35rem;
+  border-radius: 30px;
+  margin: 0.5rem 0;
+}
+
+.updateProfileForm > input[type="file"]::-webkit-file-upload-button {
+  box-sizing: border-box;
+  background-color: rgb(38, 63, 173);
+  color: white;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.75rem;
+  border-radius: 30px;
+  border: none;
+  font: 100 1.2rem "Roboto", sans-serif;
+  cursor: pointer;
+}

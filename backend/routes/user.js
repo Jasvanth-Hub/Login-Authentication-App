@@ -2,6 +2,7 @@ const express = require("express")
 const {
     register,
     login, 
+    googleAuth,
     logOut,
     updatePassword,
     updateProfile,
@@ -16,6 +17,7 @@ const router = express.Router()
 
 router.route("/register").post(register)
 router.route("/login").post(login)
+router.route("/google").post(googleAuth)
 router.route("/logout").get(isAuthenticated, logOut)
 router.route("/updatepassword").put(isAuthenticated, updatePassword)
 router.route("/updateprofile").put(isAuthenticated, updateProfile)

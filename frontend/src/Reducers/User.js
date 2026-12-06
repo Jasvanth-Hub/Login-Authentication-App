@@ -1,171 +1,210 @@
 import { createReducer } from "@reduxjs/toolkit";
 
-const initialState = {}
+const initialState = {};
 
 export const userReducer = createReducer(initialState, (builder) => {
   builder
     .addCase("LoginRequest", (state) => {
       state.loading = true;
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("LoginError", (state,action) => {
+    .addCase("LoginError", (state) => {
       state.loading = false;
-      state.message = action.payload.message;
-      state.success = action.payload.success
+      state.error = null;
+      state.message = null;
+      state.success = false;
       state.isAuthenticated = false;
     })
     .addCase("LoginSuccess", (state, action) => {
       state.loading = false;
-      state.success = action.payload.success
-      state.user = action.payload.user
-      state.message = action.payload.message
+      state.success = true;
+      state.user = action.payload.user;
+      state.message = null;
       state.isAuthenticated = true;
-      state.error = null
+      state.error = null;
     })
-    .addCase("LoginFailure", (state, action) => {
+    .addCase("LoginFailure", (state) => {
       state.loading = false;
-      state.error = action.payload; 
-      state.message = null
-      state.success = action.payload.success
+      state.error = null;
+      state.message = null;
+      state.success = false;
       state.isAuthenticated = false;
     })
 
-
     .addCase("RegisterRequest", (state) => {
       state.loading = true;
-      state.error = null; 
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("RegisterError", (state,action) => {
+    .addCase("RegisterError", (state) => {
       state.loading = false;
-      state.success = action.payload.success
-      state.message = action.payload.message;
+      state.error = null;
+      state.message = null;
+      state.success = false;
       state.isAuthenticated = false;
     })
     .addCase("RegisterSuccess", (state, action) => {
       state.loading = false;
       state.user = action.payload.user;
-      state.success = action.payload.success
-      state.message = action.payload.message;
-      state.error = null; 
+      state.success = true;
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = true;
     })
-    .addCase("RegisterFailure", (state, action) => {
+    .addCase("RegisterFailure", (state) => {
       state.loading = false;
-      state.message = null
-      state.success = action.payload.success
-      state.error = action.payload;
+      state.message = null;
+      state.success = false;
+      state.error = null;
       state.isAuthenticated = false;
     })
 
+    .addCase("GoogleAuthRequest", (state) => {
+      state.loading = true;
+      state.error = null;
+      state.message = null;
+      state.success = null;
+    })
+    .addCase("GoogleAuthSuccess", (state, action) => {
+      state.loading = false;
+      state.user = action.payload.user;
+      state.success = true;
+      state.message = null;
+      state.error = null;
+      state.isAuthenticated = true;
+    })
+    .addCase("GoogleAuthFailure", (state) => {
+      state.loading = false;
+      state.error = null;
+      state.message = null;
+      state.success = false;
+    })
 
     .addCase("LoadUserRequest", (state) => {
       state.loading = true;
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("LoadUserError", (state,action) => {
+    .addCase("LoadUserError", (state) => {
       state.loading = false;
-      state.success = action.payload.success
-      state.message = action.payload.message;
+      state.user = null;
+      state.error = null;
+      state.message = null;
+      state.success = false;
       state.isAuthenticated = false;
     })
     .addCase("LoadUserSuccess", (state, action) => {
       state.loading = false;
       state.user = action.payload.user;
-      state.success = action.payload.success
+      state.success = true;
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = true;
     })
-    .addCase("LoadUserFailure", (state, action) => {
+    .addCase("LoadUserFailure", (state) => {
       state.loading = false;
-      state.error = action.payload;
-      state.message = null
-      state.success = action.payload.success
+      state.user = null;
+      state.error = null;
+      state.message = null;
+      state.success = false;
       state.isAuthenticated = false;
     })
-
 
     .addCase("LogoutUserRequest", (state) => {
       state.loading = true;
-      state.error = null; 
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("LogoutUserSuccess", (state,action) => {
+    .addCase("LogoutUserSuccess", (state) => {
       state.loading = false;
-      state.error = null
-      state.user = null
-      state.success = action.payload.success
-      state.message = action.payload.message;
+      state.error = null;
+      state.user = null;
+      state.success = true;
+      state.message = null;
       state.isAuthenticated = false;
     })
-    .addCase("LogoutUserFailure", (state, action) => {
+    .addCase("LogoutUserFailure", (state) => {
       state.loading = false;
-      state.error = action.payload;
+      state.error = null;
       state.isAuthenticated = true;
-      state.message = null
-      state.success = action.payload.success
+      state.message = null;
+      state.success = false;
     })
 
-
-    
     .addCase("UpdateUserRequest", (state) => {
       state.loading = true;
       state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("UpdateUserSuccess", (state,action) => {
+    .addCase("UpdateUserSuccess", (state, action) => {
       state.loading = false;
-      state.message = action.payload.message
-      state.error = null; 
+      state.user = action.payload.user;
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = true;
-      state.success = action.payload.success
+      state.success = true;
     })
-    .addCase("UpdateUserFailure", (state, action) => {
+    .addCase("UpdateUserFailure", (state) => {
       state.loading = false;
-      state.error = action.payload;
+      state.error = null;
       state.isAuthenticated = true;
-      state.message = null
-      state.success = action.payload.success
+      state.message = null;
+      state.success = false;
     })
-
 
     .addCase("UpdatePasswordRequest", (state) => {
       state.loading = true;
-      state.error = null; 
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("UpdatePasswordError", (state,action) => {
+    .addCase("UpdatePasswordError", (state) => {
       state.loading = false;
-      state.success = action.payload.success
-      state.message = action.payload.message;
+      state.success = false;
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = true;
     })
-    .addCase("UpdatePasswordSuccess", (state,action) => {
+    .addCase("UpdatePasswordSuccess", (state) => {
       state.loading = false;
-      state.message = action.payload.message;
-      state.error = null; 
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = true;
-      state.success = action.payload.success
+      state.success = true;
     })
-    .addCase("UpdatePasswordFailure", (state, action) => {
+    .addCase("UpdatePasswordFailure", (state) => {
       state.loading = false;
-      state.error = action.payload
-      state.message = null
+      state.error = null;
+      state.message = null;
       state.isAuthenticated = true;
-      state.success = action.payload.success
+      state.success = false;
     })
-
 
     .addCase("DeleteProfileRequest", (state) => {
       state.loading = true;
-      state.error = null; 
+      state.error = null;
+      state.message = null;
+      state.success = null;
     })
-    .addCase("DeleteProfileSuccess", (state, action) => {
+    .addCase("DeleteProfileSuccess", (state) => {
       state.loading = false;
       state.user = null;
-      state.message = action.payload.message;
-      state.error = null; 
+      state.message = null;
+      state.error = null;
       state.isAuthenticated = false;
-      state.success = action.payload.success
+      state.success = true;
     })
-    .addCase("DeleteProfileFailure", (state, action) => {
+    .addCase("DeleteProfileFailure", (state) => {
       state.loading = false;
-      state.error = action.payload;
-      state.message = null
+      state.error = null;
+      state.message = null;
       state.isAuthenticated = false;
-      state.success = action.payload.success
+      state.success = false;
     });
 });

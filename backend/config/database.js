@@ -1,9 +1,7 @@
 const mongoose = require("mongoose")
 
-exports.connectDatabase = ()=>{
-    mongoose.connect(process.env.MONGO_URI).then((con)=>{
-        console.log(`Database Connected : ${con.connection.host}`)
-    }).catch((e)=>{
-        console.log(e)
-    })
+exports.connectDatabase = async () => {
+    const connection = await mongoose.connect(process.env.MONGO_URI)
+    console.log(`Database Connected : ${connection.connection.host}`)
+    return connection
 }
