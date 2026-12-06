@@ -1,98 +1,116 @@
-
 .account {
-    box-sizing: border-box;
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    height: 89.5vh;
-  }
-  
-  .accountleft {
-    background-image: linear-gradient(to right, #fff5bc, #ddd8f0);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 2vmax;
-    box-sizing: border-box;
-    overflow-y: auto;
-  }
-  .accountright {
-    background-color: whitesmoke;
-    padding: 2vmax;
-    box-sizing: border-box;
-    overflow-y: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-  }
-  
-  .accountright img:hover {
-    transform: scale(1.1);
-  }
-  
-  .accountright img {
-    transition: all 0.5s;
-  }
+  flex: 1;
+  min-height: min-content;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(20rem, 25rem);
+}
 
-  
-  .accountright > h5 {
-    margin: 1vmax;
-  }
-  
-  .accountright > a {
-    color: rgb(73, 73, 73);
-    text-decoration: none;
-    font: 100 1.2rem "Roboto";
-    text-align: center;
-    padding: 1vmax 1vmax;
-    transition: all 0.5s;
+.accountleft {
+  min-width: 0;
+  background-image: linear-gradient(to right, #fff5bc, #ddd8f0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2vmax;
+  box-sizing: border-box;
+}
+
+.accountleft > * {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.accountright {
+  min-width: 0;
+  background-color: whitesmoke;
+  padding: clamp(1rem, 2vmax, 2rem);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.accountright img:hover {
+  transform: scale(1.1);
+}
+
+.accountright img {
+  transition: all 0.5s;
+}
+
+.accountright > .MuiAvatar-root {
+  width: clamp(4rem, 8vmax, 8rem);
+  height: clamp(4rem, 8vmax, 8rem);
+  flex: 0 0 auto;
+}
+
+.accountright > h5 {
+  margin: 1vmax;
+}
+
+.accountright > .detail {
+  max-width: 100%;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.accountright > a {
+  width: 100%;
+  max-width: 24rem;
+  color: rgb(73, 73, 73);
+  text-decoration: none;
+  font: 100 1.2rem "Roboto";
+  text-align: center;
+  padding: 1vmax;
+  box-sizing: border-box;
+  transition: all 0.5s;
 }
 
 .accountright > a:hover {
-    margin: 1vmax 0;
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.253);
-    
-  }
-  .accountright > div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    margin: 2vmax;
-  }
-  
-  .accountright > div > button:hover {
-    box-shadow: 0 0 10px rgba(0, 0, 0, 0.253);
-  }
-  .accountright > div > button {
-    border: none;
-    background-color: white;
-    cursor: pointer;
-    transition: all 0.5s;
-    padding: 0.5vmax 1vmax;
-    margin-top: 2vmax;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.253);
+}
+
+.accountright > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 2vmax;
+}
+
+.accountright > div > button:hover {
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.253);
+}
+
+.accountright > div > button {
+  border: none;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.5s;
+  padding: 0.5vmax 1vmax;
+  margin-top: 2vmax;
+}
+
+@media screen and (max-width: 700px) {
+  .account {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto;
   }
 
-  footer{
-    position: fixed;
-    bottom: 0;
-    background-color: cadetblue;
-    width: 99vw;
-    text-align: center;
+  .accountleft {
+    min-height: clamp(12rem, 30vh, 20rem);
+    padding: 1rem;
   }
-  
-  @media screen and (max-width: 600px) {
-    .account {
-      grid-template-columns: 2fr 1fr;
-    }
-  
-    .accountleft {
-      padding: 0;
-      min-height: 90vh;
-    }
-  
-    .accountright > a {
-      font: 100 1rem "Roboto";
-      margin-top: 6vw;
-    }
+
+  .accountright {
+    padding: 1rem;
   }
-  
+
+  .accountright > a {
+    font: 100 1rem "Roboto";
+  }
+}

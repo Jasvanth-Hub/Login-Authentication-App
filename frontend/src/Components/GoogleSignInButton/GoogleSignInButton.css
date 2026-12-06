@@ -1,0 +1,80 @@
+
+.googleAuthSection {
+  box-sizing: border-box;
+  width: min(100%, 25rem);
+  max-width: 100%;
+  min-width: 0;
+  margin: 0.5rem 0 0.75rem;
+  text-align: center;
+}
+
+/* Centered OR separator with horizontal lines */
+.googleAuthSection::before {
+  content: "OR";
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 1rem;
+  margin-bottom: 0.8rem;
+  color: #777;
+  font: 500 0.85rem "Roboto", sans-serif;
+  line-height: 1;
+
+  background:
+    linear-gradient(#e2e2e2, #e2e2e2)
+      left center / calc(50% - 1.5rem) 1px no-repeat,
+    linear-gradient(#e2e2e2, #e2e2e2)
+      right center / calc(50% - 1.5rem) 1px no-repeat;
+}
+
+.googleAuthButtonWrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.googleAuthButton {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.googleAuthBlocker {
+  position: absolute;
+  inset: 0;
+  cursor: progress;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.googleAuthPending,
+.googleAuthNotice,
+.googleAuthError {
+  display: block;
+  margin: 0.5rem 0 0;
+  color: rgba(0, 0, 0, 0.65);
+  font: 400 0.9rem "Roboto", sans-serif;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.googleAuthPending {
+  position: absolute;
+  z-index: 1;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.25rem 0.5rem;
+  background: #fff;
+  border-radius: 4px;
+  pointer-events: none;
+}
+
+.googleAuthError {
+  color: #b3261e;
+}

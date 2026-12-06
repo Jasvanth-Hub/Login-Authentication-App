@@ -10,6 +10,9 @@ import Home from './Components/Home/Home';
 import Account from './Components/Account/Account';
 import UpdateProfile from './Components/UpdateProfile/UpdateProfile';
 import UpdateUserPassword from './Components/UpdatePassword/UpdatePassword';
+import { NotificationProvider } from './Components/Notification/NotificationContext';
+import Footer from './Components/Footer/Footer';
+import ForgotPassword from './Components/ForgotPassword/ForgotPassword';
 
 
 function App() {
@@ -18,21 +21,29 @@ function App() {
 
   useEffect(() => {
     dispatch(loadUser())
-  },[])
+  }, [dispatch])
 
   const {isAuthenticated} = useSelector((state)=>state.user)
   
   return (
     <Router>
-      {isAuthenticated && <Header/>}
-        <Routes>
-          <Route path="/" element={isAuthenticated? <Home/>: <Login/>} />
-          <Route path="/login" element={isAuthenticated? <Home/>: <Login/>} />
-          <Route path="/register" element={isAuthenticated? <Home/>: <Register/>} />
-          <Route path="/account" element={isAuthenticated? <Account/>: <Login/>} />
-          <Route path="/update/profile" element={isAuthenticated? <UpdateProfile/>: <Login/>} />
-          <Route path="/update/password" element={isAuthenticated? <UpdateUserPassword/>: <Login/>} />
-        </Routes>
+      <NotificationProvider>
+        <div className="appShell">
+          {isAuthenticated && <Header/>}
+          <main className="appMain">
+            <Routes>
+              <Route path="/" element={isAuthenticated? <Home/>: <Login/>} />
+              <Route path="/login" element={isAuthenticated? <Home/>: <Login/>} />
+              <Route path="/register" element={isAuthenticated? <Home/>: <Register/>} />
+              <Route path="/account" element={isAuthenticated? <Account/>: <Login/>} />
+              <Route path="/forgotpassword" element={<ForgotPassword />} />
+              <Route path="/update/profile" element={isAuthenticated? <UpdateProfile/>: <Login/>} />
+              <Route path="/update/password" element={isAuthenticated? <UpdateUserPassword/>: <Login/>} />
+            </Routes>
+          </main>
+          {isAuthenticated && <Footer/>}
+        </div>
+      </NotificationProvider>
     </Router>
   )
 }

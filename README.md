@@ -61,19 +61,38 @@ git clone https://github.com/your-username/project-name.git
 ```bash 
   npm install
 ```
-4. Set up environment variables:
-  Create a `.env` file in the `backend` directory and configure the following variables:
+4. Configure backend environment variables in `backend/config/config.env`. The application resolves this file relative to its source directory, so the command's working directory does not affect it. If the file already exists, preserve its current settings and add only missing keys. Configure:
 
-  - MONGO_URI=your_mongo_db_connection_string
-  - CLOUDINARY_CLOUD_NAME=your_cloudinary_cloud_name
-  - CLOUDINARY_API_KEY=your_cloudinary_api_key
-  - CLOUDINARY_API_SECRET=your_cloudinary_api_secret
-  - JWT_SECRET=your_jwt_secret
+  - `PORT`
+  - `MONGO_URI`
+  - `JWT_SECRET`
+  - `CLOUDINARY_NAME`
+  - `CLOUDINARY_API_KEY`
+  - `CLOUDINARY_API_SECRET`
+  - `FRONTEND_ORIGIN` (the exact deployed frontend origin; production CORS allows this origin only)
+  - `GOOGLE_CLIENT_ID` (the Google OAuth web client ID used by the backend to verify ID-token audiences)
+  - `SMTP_HOST`
+  - `SMTP_PORT`
+  - `SMTP_USER`
+  - `SMTP_PASSWORD`
+  - `SMTP_FROM`
 
-4. Start the backend development server:
+   SMTP settings are needed for email delivery. Never commit environment files or share their values.
+
+5. Start the backend development server:
   ```bash 
   npm run dev
   ```
+
+### Frontend API Configuration
+The frontend reads `REACT_APP_API_BASE_URL` at build time. Set it to an absolute HTTP or HTTPS backend API URL whose path is exactly `/api/v1/user` (trailing slashes are removed). Production builds require this variable and require HTTPS; localhost and other loopback hosts are rejected. The `prebuild` check runs before CRA creates the production bundle.
+
+For local development with `npm start`, an unset `REACT_APP_API_BASE_URL` defaults to `http://localhost:5000/api/v1/user`. You can set it in a frontend development environment file when using a different local backend address. On Render, configure `REACT_APP_API_BASE_URL` for the frontend build and `FRONTEND_ORIGIN` for the backend service with the exact frontend origin. Do not use a wildcard production CORS origin.
+
+### Google Sign-In Configuration
+The frontend uses the official Google Identity Services button. Configure `REACT_APP_GOOGLE_CLIENT_ID` in `frontend/.env.local` for local development and in the frontend build environment on Render. It must use the same Google OAuth web client ID configured as backend `GOOGLE_CLIENT_ID`. The client ID is public application configuration; do not put a Google client secret in frontend files. If this frontend variable is unset, email/password login and registration remain available; development displays a setup notice and production omits the Google button.
+
+In Google Cloud Console, configure the OAuth client as a Web application and add the exact local and deployed frontend origins under Authorized JavaScript origins. Configure the backend verification audience with the matching client ID. No redirect URI is used by this popup flow.
 
 ## Running the Application
 Once both frontend and backend servers are running, open your browser and navigate to `http://localhost:3000` to access the application.
